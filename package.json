@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "html-minifier-terser": "^7.2.0",
+    "juice": "^11.0.3"
+  },
+  "devDependencies": {
+    "browserify": "^17.0.1"
+  }
+}

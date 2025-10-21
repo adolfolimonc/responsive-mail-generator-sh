@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Upload Tool</title>
+  <style>
+    /* Reset styles for email compatibility */
+    body,
+    table,
+    td,
+    p,
+    a,
+    li,
+    blockquote {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      outline: none;
+      text-decoration: none;
+    }
+
+    /* Main styles */
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100% !important;
+      min-width: 100%;
+      background-color: #f2f2f2;
+      background-image: url("https://framerusercontent.com/images/cCYs9BWx76GcAIGfPiUa9GanIbI.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+
+    .email-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: transparent;
+      position: relative;
+      z-index: 1;
+    }
+
+    .background-section {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .logo-section {
+      text-align: center;
+      padding: 76px 0 0 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      display: inline-block;
+      width: 600px;
+      height: 90px;
+      color: #f9f9f9;
+      text-align: center;
+    }
+
+    .content-wrapper {
+      background-color: #f2f2f2;
+      margin: 100px auto 0;
+      width: 1062px;
+      max-width: 90%;
+      padding: 60px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .main-text {
+      font-size: 36px;
+      font-weight: bold;
+      color: #1c1c1e;
+      text-align: center;
+      line-height: 1.2;
+      margin: 0 0 40px 0;
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+
+    .sub-text {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1c1c1e;
+      text-align: center;
+      line-height: 1.4;
+      padding-top: 2em;
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+
+    .upload-button {
+      display: block;
+      width: 269px;
+      height: 72px;
+      background-color: #1c1c1e;
+      color: #f9f9f9;
+      border: none;
+      border-radius: 4px;
+      font-size: 24px;
+      font-weight: bold;
+      font-family: "DM Sans", Arial, sans-serif;
+      text-align: center;
+      line-height: 72px;
+      margin: 40px auto 0;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .upload-button:hover {
+      background-color: #2c2c2e;
+    }
+
+    /* Responsive styles */
+    @media only screen and (max-width: 600px) {
+      .email-container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .background-section {
+        min-height: 100vh;
+        padding: 20px 0;
+      }
+
+      .logo-section {
+        padding: 20px 0 0 0;
+      }
+
+      .logo {
+        width: 300p;
+        height: 100spx;
+        line-height: px;
+        font-size: 50px;
+      }
+
+      .content-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 40px 0 0 0;
+        padding: 40px 20px;
+      }
+
+      .main-text {
+        font-size: 28px;
+        margin-bottom: 30px;
+      }
+
+      .sub-text {
+        font-size: 14px;
+      }
+
+      .upload-button {
+        width: 240px;
+        height: 60px;
+        line-height: 60px;
+        font-size: 20px;
+        margin: 30px auto 20px;
+      }
+    }
+
+    @media only screen and (max-width: 480px) {
+      .logo {
+        width: 250px;
+        height: 50px;
+        line-height: 50px;
+        font-size: 18px;
+      }
+
+      .content-wrapper {
+        padding: 30px 15px;
+      }
+
+      .main-text {
+        font-size: 24px;
+        margin-bottom: 25px;
+      }
+
+      .sub-text {
+        font-size: 13px;
+      }
+
+      .upload-button {
+        width: 200px;
+        height: 50px;
+        line-height: 50px;
+        font-size: 18px;
+        margin: 25px auto 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="email-container">
+    <div class="background-section">
+      <!-- Logo Section -->
+      <div class="logo-section">
+        <div class="logo">
+          <img src="https://framerusercontent.com/images/VO5r1OeEfT8MgLLBvfiDeQwHJBs.svg" alt="" />
+        </div>
+      </div>
+
+      <!-- Content Wrapper -->
+      <div class="content-wrapper">
+        <h1 class="main-text">
+          Upload your email.html file<br />
+          and I'll make it responsive
+        </h1>
+
+        <input type="file" id="fileInput" accept=".html" style="display: none;" />
+        <a href="#" class="upload-button" id="uploadButton">Upload file</a>
+
+        <p class="sub-text">
+          Once it's processed,<br />
+          the responsive html file will download automatically.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="email-processor.js"></script>
+  <script>
+
+    function downloadFile(content, filename) {
+      const blob = new Blob([content], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Upload button click handler
+    document.getElementById('uploadButton').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('fileInput').click();
+    });
+
+    // File input change handler
+    document.getElementById('fileInput').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const htmlContent = event.target.result;
+
+        // Process the HTML using the imported function
+        const processedHTML = processEmailHTML(htmlContent);
+
+        // Generate new filename
+        const originalName = file.name.replace(/\.html$/i, '');
+        const newFilename = `${originalName}_responsive.html`;
+
+        // Download the file
+        downloadFile(processedHTML, newFilename);
+
+        // Reset the file input so the same file can be uploaded again
+        e.target.value = '';
+      };
+
+      reader.readAsText(file);
+    });
+  </script>
+</body>
+
+</html>
